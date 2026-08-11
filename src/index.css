@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-cream-bg: #FAF8F5;
+  --color-cream-surface: #F3ECE2;
+  --color-cream-card: #F9F6F0;
+  --color-gold-accent: #C5A059;
+  --color-gold-light: #E3CD9E;
+  --color-charcoal: #1C1917;
+  --color-charcoal-muted: #44403C;
+}
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Custom scrollbars for high end look */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5A059;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9E7D3B;
+}

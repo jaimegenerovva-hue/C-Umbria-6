@@ -1,0 +1,6 @@
+{
+  "name": "Villa Villares Altos",
+  "description": "Luxury real estate presentation for a classic señorial villa in Villares Altos, Tomares (Seville).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
