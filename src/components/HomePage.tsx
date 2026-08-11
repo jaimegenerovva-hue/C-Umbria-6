@@ -363,7 +363,7 @@ export const HomePage: React.FC<HomePageProps> = ({ setActiveTab }) => {
             </div>
 
             <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-6xl text-[#1C1917] leading-[1.08] tracking-tight">
-              Una mansión <span className="italic font-normal text-[#C5A059]">señorial</span> en el corazón de Villares Altos.
+              Un chalet <span className="italic font-normal text-[#C5A059]">señorial</span> en el corazón de Villares Altos.
             </h1>
 
             <p className="text-sm sm:text-base text-[#44403C] font-sans-body leading-relaxed max-w-xl font-light">
