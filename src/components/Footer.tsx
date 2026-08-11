@@ -38,17 +38,17 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, onContactClick }) 
             <ul className="space-y-2 text-xs tracking-widest text-[#D5C29D]">
               <li>
                 <button id="footer-link-home" onClick={() => handleTab('home')} className="hover:text-white transition-colors">
-                  HOME
+                  INICIO
                 </button>
               </li>
               <li>
                 <button id="footer-link-gallery" onClick={() => handleTab('gallery')} className="hover:text-white transition-colors">
-                  GALLERY
+                  GALERÍA
                 </button>
               </li>
               <li>
                 <button id="footer-link-videos" onClick={() => handleTab('videos')} className="hover:text-white transition-colors">
-                  VIDEOS
+                  VÍDEOS
                 </button>
               </li>
               <li>

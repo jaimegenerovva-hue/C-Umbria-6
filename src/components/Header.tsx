@@ -68,7 +68,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onConta
                 : 'border-transparent text-[#44403C]/80 hover:text-[#C5A059]'
             }`}
           >
-            Home
+            INICIO
           </button>
 
           <button
@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onConta
                 : 'border-transparent text-[#44403C]/80 hover:text-[#C5A059]'
             }`}
           >
-            Gallery
+            GALERÍA
           </button>
 
           <button
@@ -92,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onConta
                 : 'border-transparent text-[#44403C]/80 hover:text-[#C5A059]'
             }`}
           >
-            Videos
+            VÍDEOS
           </button>
 
           <button
@@ -100,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onConta
             onClick={handleContactNav}
             className="text-xs uppercase tracking-[0.2em] transition-all duration-300 py-1 border-b border-transparent text-[#44403C]/80 hover:text-[#C5A059]"
           >
-            Contact
+            CONTACTO
           </button>
 
           <a
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onConta
                 : 'border-transparent text-[#44403C]'
             }`}
           >
-            Home
+            INICIO
           </button>
 
           <button
@@ -150,7 +150,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onConta
                 : 'border-transparent text-[#44403C]'
             }`}
           >
-            Gallery
+            GALERÍA
           </button>
 
           <button
@@ -162,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onConta
                 : 'border-transparent text-[#44403C]'
             }`}
           >
-            Videos
+            VÍDEOS
           </button>
 
           <button
@@ -170,7 +170,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, onConta
             onClick={handleContactNav}
             className="block w-full text-left text-sm uppercase tracking-[0.25em] py-2 border-l-2 border-transparent pl-3 text-[#44403C]"
           >
-            Contact
+            CONTACTO
           </button>
 
           <div className="pt-2 border-t border-[#E3CD9E]/30">
