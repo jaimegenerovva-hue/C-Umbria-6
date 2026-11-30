@@ -4,163 +4,7 @@ import { NavigationTab, ContactFormData } from '../types';
 import { Phone, Mail, MapPin, ArrowRight, Check, Send } from 'lucide-react';
 import facadeImg from '../assets/images/villa_facade_1786437596870.jpg';
 import poolImg from '../assets/images/villa_pool_1786437608963.jpg';
-
-const INMOZONE_HTML = `<!-- InmoZone Premium Kit: calle umbria 6, tomares — versión depurada (solo mapa + POIs) -->
-<div id="inmozone-root-1786440634981" class="inmozone-wrapper">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap');
-    .inmozone-wrapper, .inmozone-wrapper * { box-sizing: border-box; max-width: 100%; }
-    .inmozone-wrapper { font-family: 'Inter', sans-serif; width: 100%; max-width: 100%; margin: 0; background: #C5A059; color: black; border-radius: 40px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 50px 100px -20px rgba(0,0,0,0.5); box-sizing: border-box; }
-    .iz-grid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 0; width: 100%; max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
-    #iz-map, #iz-map .leaflet-container { height: 600px; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
-    .iz-sidebar { padding: 40px; background: rgba(0,0,0,0.02); border-left: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; width: 100%; max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
-    .iz-tabs-wrapper { position: relative; width: 100%; max-width: 100%; }
-    .iz-tabs-wrapper::after { content: ''; position: absolute; top: 0; right: 0; bottom: 8px; width: 28px; background: linear-gradient(to right, rgba(197, 160, 89, 0), rgba(197, 160, 89, 0.95)); pointer-events: none; z-index: 5; border-radius: 0 100px 100px 0; }
-    .iz-tabs { display: flex; flex-wrap: nowrap; gap: 10px; margin-bottom: 30px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: rgba(28, 25, 23, 0.4) rgba(0,0,0,0.06); width: 100%; max-width: 100%; box-sizing: border-box; }
-    .iz-tabs::-webkit-scrollbar { display: block; height: 5px; }
-    .iz-tabs::-webkit-scrollbar-track { background: rgba(0,0,0,0.08); border-radius: 10px; }
-    .iz-tabs::-webkit-scrollbar-thumb { background: rgba(28, 25, 23, 0.4); border-radius: 10px; }
-    .iz-tab { padding: 10px 20px; border-radius: 100px; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; border: 1px solid rgba(0,0,0,0.1); background: rgba(0,0,0,0.05); transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(0,0,0,0.6); flex-shrink: 0; }
-    .iz-tab.active { background: #FAF8F5; color: black; border-color: #FAF8F5; box-shadow: 0 0 20px #FAF8F54D; }
-    .iz-list { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; overflow-x: hidden; max-height: 450px; padding-right: 10px; width: 100%; max-width: 100%; box-sizing: border-box; }
-    .iz-list::-webkit-scrollbar { width: 4px; }
-    .iz-list::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
-    .iz-item { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-radius: 16px; background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); transition: all 0.3s; width: 100%; max-width: 100%; box-sizing: border-box; gap: 8px; }
-    .iz-item:hover { border-color: #FAF8F54D; background: rgba(0,0,0,0.05); }
-    .iz-item-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .iz-item-emoji { font-size: 20px; line-height: 1; flex-shrink: 0; }
-    .iz-item-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-    .iz-item-name { font-weight: 700; font-size: 14px; color: black; overflow-wrap: anywhere; word-break: break-word; }
-    .iz-item-meta { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(0,0,0,0.6); margin-top: 4px; font-weight: 800; }
-    .iz-distance { font-size: 10px; font-weight: 800; color: #FAF8F5; background: #FAF8F51A; padding: 4px 12px; border-radius: 100px; text-transform: uppercase; display: flex; align-items: center; gap: 4px; flex-shrink: 0; white-space: nowrap; }
-    .leaflet-popup-content-wrapper { min-width: 120px !important; border-radius: 12px !important; }
-    .leaflet-popup-content { min-width: 80px !important; white-space: normal !important; word-wrap: break-word !important; overflow-wrap: break-word !important; font-size: 14px !important; line-height: 1.4 !important; margin: 10px 14px !important; }
-    @media (max-width: 1024px) {
-      .iz-grid { grid-template-columns: 1fr; }
-      .iz-sidebar { border-left: none; border-top: 1px solid rgba(0,0,0,0.1); }
-      #iz-map, #iz-map .leaflet-container { height: 400px; }
-    }
-    @media (max-width: 640px) {
-      .inmozone-wrapper { border-radius: 20px; overflow-x: hidden; width: 100%; max-width: 100%; }
-      .iz-sidebar { padding: 20px 12px; width: 100%; max-width: 100%; overflow-x: hidden; }
-      #iz-map, #iz-map .leaflet-container { height: 300px; width: 100% !important; max-width: 100% !important; }
-      .iz-tabs { margin-bottom: 16px; gap: 6px; padding-bottom: 6px; width: 100%; max-width: 100%; }
-      .iz-tab { padding: 8px 12px; font-size: 9px; letter-spacing: 0.05em; }
-      .iz-list { padding-right: 0; gap: 10px; width: 100%; max-width: 100%; overflow-x: hidden; }
-      .iz-item { padding: 12px 10px; gap: 6px; width: 100%; max-width: 100%; box-sizing: border-box; }
-      .iz-item-info { gap: 8px; min-width: 0; }
-      .iz-item-emoji { font-size: 18px; }
-      .iz-item-name { font-size: 12px; }
-      .iz-item-meta { font-size: 8px; }
-      .iz-distance { font-size: 9px; padding: 3px 8px; }
-    }
-  </style>
-
-  <div class="iz-grid">
-    <div id="iz-map"></div>
-    <div class="iz-sidebar">
-      <div class="iz-tabs-wrapper">
-        <div class="iz-tabs" id="iz-tabs-container">
-          <div class="iz-tab active" onclick="izFilter('all', this)">🏘️ Todos</div>
-          <div class="iz-tab" onclick="izFilter('school', this)">🎓 Educación</div>
-          <div class="iz-tab" onclick="izFilter('hospital', this)">🏥 Salud</div>
-          <div class="iz-tab" onclick="izFilter('supermarket', this)">🛒 Compras</div>
-          <div class="iz-tab" onclick="izFilter('restaurant', this)">🍽️ Gastronomía</div>
-          <div class="iz-tab" onclick="izFilter('park', this)">🌳 Parques</div>
-        </div>
-      </div>
-      <div class="iz-list" id="iz-list-container"></div>
-    </div>
-  </div>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    (function() {
-      const pois = [{"name":"Parque El Carmen","type":"park","lat":37.375834,"lng":-6.045212,"distance":"2 min"},{"name":"Parque de la Música","type":"park","lat":37.371892,"lng":-6.045431,"distance":"8 min"},{"name":"Parque Olivar del Zaudín","type":"park","lat":37.372145,"lng":-6.058321,"distance":"14 min"},{"name":"Centro Educativo Al-Ándalus 2000","type":"school","lat":37.376512,"lng":-6.042514,"distance":"5 min"},{"name":"CEI Aljamar","type":"school","lat":37.379213,"lng":-6.046821,"distance":"4 min"},{"name":"Escuela Infantil El Búho de Altamira","type":"school","lat":37.373412,"lng":-6.048912,"distance":"7 min"},{"name":"Restaurante Clemencia Tomares","type":"restaurant","lat":37.374532,"lng":-6.044521,"distance":"6 min"},{"name":"Restaurante Selva Negra Tapas","type":"restaurant","lat":37.371521,"lng":-6.043512,"distance":"9 min"},{"name":"Restaurante Casa Alta","type":"restaurant","lat":37.375412,"lng":-6.041821,"distance":"7 min"},{"name":"Mercadona Tomares","type":"supermarket","lat":37.373512,"lng":-6.043521,"distance":"8 min"},{"name":"Supermercado MAS","type":"supermarket","lat":37.372812,"lng":-6.047123,"distance":"10 min"},{"name":"Quirónsalud Medical Center Aljarafe","type":"hospital","lat":37.373123,"lng":-6.041231,"distance":"11 min"},{"name":"Centro de Salud de Tomares","type":"hospital","lat":37.371231,"lng":-6.040123,"distance":"13 min"}];
-      const typeMap = {"school":"Educación","hospital":"Salud","supermarket":"Compras","restaurant":"Gastronomía","park":"Parques","all":"Todos"};
-      const emojiMap = {"school":"🎓","hospital":"🏥","supermarket":"🛒","restaurant":"🍽️","park":"🌳"};
-      const center = [37.3770387, -6.0456108];
-      let map, mainMarker;
-      const poiMarkers = {};
-
-      function initInmoZoneMap() {
-        map = L.map('iz-map', { scrollWheelZoom: false }).setView(center, 15);
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-          subdomains: 'abcd',
-          maxZoom: 20
-        }).addTo(map);
-
-        const mainIcon = L.icon({
-          iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-          iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-          shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-          iconSize: [25, 41],
-          iconAnchor: [12, 41],
-          popupAnchor: [1, -34],
-          shadowSize: [41, 41]
-        });
-
-        mainMarker = L.marker(center, { icon: mainIcon }).addTo(map).bindPopup('Propiedad', { minWidth: 100, maxWidth: 250, autoPanPadding: [20, 20] }).openPopup();
-
-        pois.forEach(p => {
-          const m = L.marker([p.lat, p.lng]).bindPopup((emojiMap[p.type] || '') + ' ' + p.name, { minWidth: 100, maxWidth: 250, autoPanPadding: [20, 20] });
-          poiMarkers[p.name] = m;
-        });
-
-        izFilter('all', document.querySelector('.iz-tab.active'));
-        setTimeout(function() { if (map) map.invalidateSize(); }, 300);
-        window.addEventListener('resize', function() { if (map) map.invalidateSize(); });
-      }
-
-      window.izFilter = function(type, el) {
-        if (el) {
-          document.querySelectorAll('.iz-tab').forEach(t => t.classList.remove('active'));
-          el.classList.add('active');
-        }
-
-        Object.values(poiMarkers).forEach(m => map.removeLayer(m));
-        const filtered = type === 'all' ? pois : pois.filter(p => p.type === type);
-        filtered.forEach(p => {
-          poiMarkers[p.name].addTo(map);
-        });
-
-        map.setView(center, 15);
-        renderList(type);
-      };
-
-      window.izFocusPoi = function(name) {
-        Object.values(poiMarkers).forEach(m => map.removeLayer(m));
-        const marker = poiMarkers[name];
-        if (marker) {
-          marker.addTo(map);
-          map.setView(marker.getLatLng(), 16);
-          marker.openPopup();
-        }
-      };
-
-      function renderList(type) {
-        const container = document.getElementById('iz-list-container');
-        container.innerHTML = '';
-        const filtered = type === 'all' ? pois : pois.filter(p => p.type === type);
-        filtered.forEach(p => {
-          const item = document.createElement('div');
-          item.className = 'iz-item';
-          item.onclick = () => window.izFocusPoi(p.name);
-          item.innerHTML = '<div class="iz-item-info"><span class="iz-item-emoji">' + (emojiMap[p.type] || '📍') + '</span><div class="iz-item-text"><span class="iz-item-name">' + p.name + '</span><span class="iz-item-meta">' + (typeMap[p.type] || p.type) + '</span></div></div><span class="iz-distance">🚗 ' + (p.distance || 'Cerca') + '</span>';
-          container.appendChild(item);
-        });
-      }
-
-      if (document.readyState === 'complete') {
-        initInmoZoneMap();
-      } else {
-        window.addEventListener('load', initInmoZoneMap);
-      }
-    })();
-  </script>
-</div>`;
+import EntornoMapa from './EntornoMapa';
 
 const CALC_HTML = `<!-- Calculadora de hipoteca — Comprarcasa Suhogar Sevilla -->
 <div class="calc-hipoteca">
@@ -287,7 +131,6 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ setActiveTab }) => {
-  const inmozoneRef = useRef<HTMLDivElement>(null);
   const calcRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
@@ -298,34 +141,6 @@ export const HomePage: React.FC<HomePageProps> = ({ setActiveTab }) => {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    if (inmozoneRef.current) {
-      inmozoneRef.current.innerHTML = INMOZONE_HTML;
-
-      const scripts = Array.from(inmozoneRef.current.querySelectorAll('script'));
-
-      const loadScriptSequentially = (index: number) => {
-        if (index >= scripts.length) return;
-        const oldScript = scripts[index];
-        const newScript = document.createElement('script');
-
-        Array.from(oldScript.attributes).forEach(attr => {
-          newScript.setAttribute(attr.name, attr.value);
-        });
-
-        if (oldScript.src) {
-          newScript.onload = () => loadScriptSequentially(index + 1);
-          newScript.onerror = () => loadScriptSequentially(index + 1);
-          oldScript.parentNode?.replaceChild(newScript, oldScript);
-        } else {
-          newScript.textContent = oldScript.textContent;
-          oldScript.parentNode?.replaceChild(newScript, oldScript);
-          loadScriptSequentially(index + 1);
-        }
-      };
-
-      loadScriptSequentially(0);
-    }
-
     if (calcRef.current) {
       calcRef.current.innerHTML = CALC_HTML;
 
@@ -749,8 +564,7 @@ export const HomePage: React.FC<HomePageProps> = ({ setActiveTab }) => {
             <h2 className="font-serif-display text-2xl text-[#1C1917]">Villares Altos, Tomares (Sevilla)</h2>
           </div>
 
-          {/* InmoZone Premium Kit Slot */}
-          <div id="inmozone-slot" ref={inmozoneRef} className="w-full max-w-full overflow-x-hidden"></div>
+          <EntornoMapa />
         </div>
       </section>
 
